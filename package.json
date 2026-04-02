@@ -1,0 +1,164 @@
+{
+  "name": "openclaw-agent",
+  "displayName": "OpenClaw Agent",
+  "description": "Agente pessoal de codificação avançada conectado ao OpenClaw — programação, cybersegurança e automação",
+  "version": "1.0.0",
+  "publisher": "anderson-openclaw",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "icon": "media/icon.png",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "openclaw",
+          "title": "OpenClaw Agent",
+          "icon": "media/openclaw-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "openclaw": [
+        {
+          "type": "webview",
+          "id": "openclaw.chatView",
+          "name": "Chat"
+        },
+        {
+          "id": "openclaw.knowledgeView",
+          "name": "Base de Conhecimento"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "openclaw.sendMessage",
+        "title": "OpenClaw: Enviar Mensagem"
+      },
+      {
+        "command": "openclaw.newChat",
+        "title": "OpenClaw: Nova Conversa"
+      },
+      {
+        "command": "openclaw.explainCode",
+        "title": "OpenClaw: Explicar Código Selecionado"
+      },
+      {
+        "command": "openclaw.refactorCode",
+        "title": "OpenClaw: Refatorar Código Selecionado"
+      },
+      {
+        "command": "openclaw.findVulnerabilities",
+        "title": "OpenClaw: Buscar Vulnerabilidades no Código"
+      },
+      {
+        "command": "openclaw.queryKnowledge",
+        "title": "OpenClaw: Consultar Base de Conhecimento"
+      },
+      {
+        "command": "openclaw.ingestKnowledge",
+        "title": "OpenClaw: Adicionar Conhecimento à Base"
+      },
+      {
+        "command": "openclaw.configure",
+        "title": "OpenClaw: Configurar Conexão"
+      },
+      {
+        "command": "openclaw.status",
+        "title": "OpenClaw: Status da Conexão"
+      },
+      {
+        "command": "openclaw.bulkIngest",
+        "title": "OpenClaw: Ingerir TODAS as Bases de Conhecimento (40+ fontes)"
+      },
+      {
+        "command": "openclaw.selectiveIngest",
+        "title": "OpenClaw: Ingerir Bases Selecionadas"
+      },
+      {
+        "command": "openclaw.listSources",
+        "title": "OpenClaw: Listar Fontes Acadêmicas Disponíveis"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "openclaw.explainCode",
+          "when": "editorHasSelection",
+          "group": "openclaw@1"
+        },
+        {
+          "command": "openclaw.refactorCode",
+          "when": "editorHasSelection",
+          "group": "openclaw@2"
+        },
+        {
+          "command": "openclaw.findVulnerabilities",
+          "when": "editorHasSelection",
+          "group": "openclaw@3"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "OpenClaw Agent",
+      "properties": {
+        "openclaw.serverUrl": {
+          "type": "string",
+          "default": "",
+          "description": "URL do servidor OpenClaw (Cloudflare Tunnel ou IP direto)"
+        },
+        "openclaw.authToken": {
+          "type": "string",
+          "default": "",
+          "description": "Token de autenticação do OpenClaw"
+        },
+        "openclaw.supabaseUrl": {
+          "type": "string",
+          "default": "",
+          "description": "URL do Supabase"
+        },
+        "openclaw.supabaseKey": {
+          "type": "string",
+          "default": "",
+          "description": "Service Key do Supabase"
+        },
+        "openclaw.model": {
+          "type": "string",
+          "default": "deepseek-chat",
+          "enum": ["deepseek-chat", "deepseek-reasoner", "gemini-2.5-flash", "gemini-2.5-pro"],
+          "description": "Modelo de IA padrão"
+        },
+        "openclaw.autoResolveUrl": {
+          "type": "boolean",
+          "default": true,
+          "description": "Resolver automaticamente a URL do tunnel via Supabase"
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "openclaw.sendMessage",
+        "key": "ctrl+shift+o",
+        "mac": "cmd+shift+o"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "node-fetch": "^2.7.0"
+  }
+}
